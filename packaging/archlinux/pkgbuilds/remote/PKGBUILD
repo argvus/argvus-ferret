@@ -19,7 +19,9 @@ optdepends=(
   'ollama-vulkan: Vulkan acceleration for Ollama'
 )
 makedepends=('cargo')
-options=('!debug')
+# makepkg LTO adds -flto=auto to CFLAGS: the bundled SQLite would become GCC
+# LTO bytecode, which rust-lld cannot link. Cargo already applies LTO.
+options=('!debug' '!lto')
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
   "argvus-main.tar.gz::https://github.com/argvus/argvus/archive/refs/heads/main.tar.gz"
