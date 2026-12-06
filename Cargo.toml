@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/core",
+  "crates/main",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+rust-version = "1.95"
+authors = ["ARGVUS"]
+repository = "https://github.com/argvus/argvus-ferret"
+homepage = "https://github.com/argvus/argvus-ferret"
+description = "ARGVUS Ferret: coding agent that runs local models in the terminal"
+
+[workspace.dependencies]
+argvus-ferret-core = { version = "0.1.0", path = "crates/core" }
+# Shared ARGVUS crates, read from the `argvus` workspace next to this repository.
+argvus-config = { path = "../argvus/crates/argvus-config" }
+argvus-i18n = { package = "argvus-i18n-core", path = "../argvus/crates/argvus-i18n-core" }
+argvus-theme = { path = "../argvus/crates/argvus-theme" }
+argvus-tui = { path = "../argvus/crates/argvus-tui" }
+chrono = { version = "0.4.42", default-features = false, features = ["clock", "serde", "std"] }
+crossterm = "0.29"
+libc = "0.2"
+ratatui = "0.30.2"
+regex = "1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+unicode-segmentation = "1.13.3"
+unicode-width = "0.2"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1

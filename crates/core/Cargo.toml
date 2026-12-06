@@ -1,0 +1,29 @@
+[package]
+name = "argvus-ferret-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Engine of ARGVUS Ferret: agent loop, tools, inference, history and settings"
+repository.workspace = true
+homepage.workspace = true
+
+[lib]
+name = "argvus_ferret_core"
+path = "src/lib.rs"
+
+[dependencies]
+globset = "0.4"
+ignore = "0.4"
+libc.workspace = true
+pulldown-cmark = { version = "0.13", default-features = false }
+regex.workspace = true
+reqwest = { version = "0.13.4", default-features = false, features = ["blocking", "json", "rustls"] }
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+scraper = { version = "0.25", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+similar = "2"
+tempfile.workspace = true
+tokio = { version = "1", features = ["rt", "time", "macros"] }
