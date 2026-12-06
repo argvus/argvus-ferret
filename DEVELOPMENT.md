@@ -7,6 +7,8 @@ how the program is organized.
 ## Project layout
 
 ```text
+.cargo/
+  config.toml    cargo env: source i18n catalogs
 crates/
   core/          package argvus-ferret-core (library argvus_ferret_core): engine
   main/          package argvus-ferret (binary argvus-ferret): terminal interface
@@ -402,6 +404,11 @@ make build
   one directory for each locale the package ships. They are installed with the
   package. The errors that the dispatcher shows (for example `ferret_requires_ai`) are
   in the `argvus` catalogs, not in this repository.
+  Processes started by cargo (`cargo test`, `cargo run`, `make test`) get
+  `ARGVUS_I18N_DIR` set to `packaging/archlinux/src/usr/share/argvus/i18n` from
+  `.cargo/config.toml`, so they read the catalogs of this tree instead of the installed
+  ones in `/usr/share/argvus/i18n`. The tests and new keys therefore work before the
+  package is installed, and an `ARGVUS_I18N_DIR` already set in the environment wins.
 
 ## Tests
 
