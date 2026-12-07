@@ -1,10 +1,28 @@
-# ARGVUS Ferret
+<!-- markdownlint-disable MD033 -->
+<!-- markdownlint-disable MD041 -->
 
-Terminal coding agent for local language models, with GGUF files (llama.cpp) and Ollama.
+<div align="center">
+  <img src="packaging/archlinux/src/usr/share/icons/hicolor/scalable/apps/argvus-ferret.svg" width="160" alt="ARGVUS Ferret logo">
+  <h1>ARGVUS Ferret</h1>
+</div>
 
-[![CI](https://github.com/argvus/argvus-ferret/actions/workflows/ci.yml/badge.svg)](https://github.com/argvus/argvus-ferret/actions/workflows/ci.yml)
+<div align="center">
+
+[![CI](https://github.com/argvus/argvus-ferret/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/argvus/argvus-ferret/actions/workflows/ci.yml)
 [![Release](https://github.com/argvus/argvus-ferret/actions/workflows/release.yml/badge.svg)](https://github.com/argvus/argvus-ferret/actions/workflows/release.yml)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: GPL-3.0-only](https://img.shields.io/github/license/argvus/argvus-ferret)](./LICENSE)
+[![Rust 1.95+](https://img.shields.io/badge/Rust-1.95%2B-orange?logo=rust)](https://www.rust-lang.org/)
+[![Platform: Arch Linux](https://img.shields.io/badge/platform-Arch%20Linux-1793D1?logo=archlinux&logoColor=white)](https://archlinux.org/)
+[![Pull requests](https://img.shields.io/github/issues-pr/argvus/argvus-ferret)](https://github.com/argvus/argvus-ferret/pulls)
+[![Issues](https://img.shields.io/github/issues/argvus/argvus-ferret)](https://github.com/argvus/argvus-ferret/issues)
+[![Last commit](https://img.shields.io/github/last-commit/argvus/argvus-ferret)](https://github.com/argvus/argvus-ferret/commits/main)
+[![Docs](https://img.shields.io/badge/docs-user%20guide-blue)](docs/en/index.md)
+
+</div>
+
+<div align="center">
+
+**Terminal coding agent for local language models, with GGUF files (llama.cpp) and Ollama.**
 
 ARGVUS Ferret is a chat application for the terminal. It runs GGUF models with
 llama.cpp and models installed in Ollama. Chat talks to the model only. Plan
@@ -14,6 +32,10 @@ on your computer: Ferret talks to the runtimes only through the loopback
 interface and rejects Ollama cloud models.
 
 The user documentation is in [docs/en/index.md](docs/en/index.md).
+
+</div>
+
+---
 
 ## Install
 
