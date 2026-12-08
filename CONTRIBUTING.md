@@ -100,17 +100,15 @@ The PKGBUILDs must **never** contain `sha256sums=('SKIP')`. Keep `sha256sums=()`
 empty in the repository; the build generates and validates the real digest.
 See [DEVELOPMENT.md](DEVELOPMENT.md#checksums-signing-and-validation).
 
-## Signing and secrets (maintainers)
+## Secrets (maintainers)
 
-Creating a release requires the following GitHub secrets:
+Creating a release requires the following GitHub secret:
 
 | Secret | Purpose |
 | --- | --- |
-| `GPG_PRIVATE_KEY` | private key used to sign packages and the repo database |
-| `GPG_PASSPHRASE` | passphrase of the GPG key (empty if none) |
-| `PACKAGES_REPO_TOKEN` | PAT with `contents:write` on `argvus/packages` |
+| `ORBITBITS_PACKAGING_TOKEN` | fine-grained token limited to `orbitbits/packaging` (Contents: read and write), used to request publication |
 
-Only maintainers manage these. See
+Only maintainers manage it. See
 [DEVELOPMENT.md](DEVELOPMENT.md#configure-the-github-secrets).
 
 ## Releasing
@@ -122,7 +120,9 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-`release.yml` builds, signs and publishes the package to `argvus/packages`.
+`release.yml` builds the package, creates the GitHub Release with the package and
+`SHA256SUMS`, then asks `orbitbits/packaging` to publish it to the OrbitBits pacman
+repository. Pull requests never publish.
 Make sure `url` is set correctly in `packaging/archlinux/pkgbuilds/remote/PKGBUILD` before
 tagging.
 

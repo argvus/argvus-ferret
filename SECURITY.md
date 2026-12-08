@@ -36,22 +36,24 @@ within a reasonable window depending on severity.
 
 ## Verifying published packages
 
-Releases published in `argvus/packages` are GPG-signed. To verify integrity:
+Each GitHub Release has a `SHA256SUMS` file next to its package. Download both
+from the same release and check them:
 
 ```sh
-gpg --verify <PKGNAME>-<VERSION>-1-x86_64.pkg.tar.zst.sig <PKGNAME>-<VERSION>-1-x86_64.pkg.tar.zst
+sha256sum -c SHA256SUMS
 ```
 
-The signing key for the repository database (`argvus.db.tar.gz` and
-`argvus.files.tar.gz`, signed alongside each release) is the same key used to
-sign the packages. Import and locally sign it through `pacman-key` before
-installing from the repository.
+Packages in the OrbitBits pacman repository (`https://packages.orbitbits.com/arch/$arch`)
+are signed by the OrbitBits package signing key, fingerprint
+`DE28149E82A46E5182C42E716FC4906130203368`. The public key is served at
+`https://packages.orbitbits.com/keys/`; compare its fingerprint with the value above.
+The former `argvus/packages` repository is no longer updated.
 
 ## Scope
 
 This project produces an Arch Linux package (`.pkg.tar.zst`) built from this
 repository. Security-sensitive behavior includes: the `sha256sums` validation
-(no `SKIP`), the GPG signing of packages and repository metadata, and the
+(no `SKIP`), the OrbitBits signing of repository packages (done in `orbitbits/packaging`), and the
 source archive URL used by the CI PKGBUILD (`packaging/archlinux/pkgbuilds/remote/PKGBUILD`).
 
 If you are reporting an issue in software this package ships, report it to the
