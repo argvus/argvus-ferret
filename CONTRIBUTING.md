@@ -120,8 +120,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-`release.yml` builds the package, creates the GitHub Release with the package and
-`SHA256SUMS`, then asks `orbitbits/packaging` to publish it to the OrbitBits pacman
+`release.yml` builds the package, uploads it with `SHA256SUMS` as a workflow artifact kept for one day, then asks `orbitbits/packaging` to publish it to the OrbitBits pacman
 repository. Pull requests never publish.
 Make sure `url` is set correctly in `packaging/archlinux/pkgbuilds/remote/PKGBUILD` before
 tagging.

@@ -36,18 +36,7 @@ within a reasonable window depending on severity.
 
 ## Verifying published packages
 
-Each GitHub Release has a `SHA256SUMS` file next to its package. Download both
-from the same release and check them:
-
-```sh
-sha256sum -c SHA256SUMS
-```
-
-Packages in the OrbitBits pacman repository (`https://packages.orbitbits.com/arch/$arch`)
-are signed by the OrbitBits package signing key, fingerprint
-`DE28149E82A46E5182C42E716FC4906130203368`. The public key is served at
-`https://packages.orbitbits.com/keys/`; compare its fingerprint with the value above.
-The former `argvus/packages` repository is no longer updated.
+Packages are not distributed through GitHub Releases: no GitHub Release carries a package or a `SHA256SUMS` file. Packages are published to the OrbitBits pacman repository (`https://packages.orbitbits.com/arch/$arch`), which signs them with the OrbitBits package signing key, fingerprint `DE28149E82A46E5182C42E716FC4906130203368`. The public key is served at `https://packages.orbitbits.com/keys/`; compare its fingerprint with the value above. The OrbitBits pacman repository is not live yet, so the package is not available anywhere else for now. The former `argvus/packages` repository is no longer updated.
 
 ## Scope
 
