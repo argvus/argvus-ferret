@@ -1169,8 +1169,20 @@ fn edits_ask_with_a_diff_in_read_only_and_bad_edits_never_ask() {
   );
 }
 
+fn sandbox_works() -> bool {
+  std::process::Command::new("/usr/bin/bwrap")
+    .args(["--ro-bind", "/", "/", "--unshare-all", "/usr/bin/true"])
+    .output()
+    .is_ok_and(|output| output.status.success())
+}
+
 #[test]
 fn allowlisted_commands_run_without_asking_and_others_still_ask() {
+  // Release and CI containers have no usable sandbox.
+  if !sandbox_works() {
+    eprintln!("skipped: needs a working bwrap");
+    return;
+  }
   let mut harness = Harness::new();
   harness.options.shell.shell_allow = Some(vec!["echo".into()]);
   let backend = ScriptedBackend::new(
