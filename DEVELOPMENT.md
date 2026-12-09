@@ -53,7 +53,7 @@ sudo pacman -S --needed base-devel cargo git gnupg make pacman-contrib shellchec
 
 - `pacman-contrib` provides `updpkgsums` (regenerates PKGBUILD checksums).
 - `shellcheck` is used to validate `pkgbuild_local.sh` and the shell scripts.
-- The Rust toolchain is pinned in `rust-toolchain.toml` (1.95.0 with clippy and
+- The Rust toolchain is pinned in `rust-toolchain.toml` (1.100.1 with clippy and
   rustfmt). With `rustup` installed, the toolchain is fetched on first use.
 - **The `argvus` checkout must sit beside this repository.** The crates use the
   shared ARGVUS crates by path (`argvus-config`, `argvus-i18n-core`,

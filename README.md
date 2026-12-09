@@ -11,7 +11,7 @@
 [![CI](https://github.com/argvus/argvus-ferret/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/argvus/argvus-ferret/actions/workflows/ci.yml)
 [![Release](https://github.com/argvus/argvus-ferret/actions/workflows/release.yml/badge.svg)](https://github.com/argvus/argvus-ferret/actions/workflows/release.yml)
 [![License: GPL-3.0-only](https://img.shields.io/github/license/argvus/argvus-ferret)](./LICENSE)
-[![Rust 1.95+](https://img.shields.io/badge/Rust-1.95%2B-orange?logo=rust)](https://www.rust-lang.org/)
+[![Rust 1.100+](https://img.shields.io/badge/Rust-1.100%2B-orange?logo=rust)](https://www.rust-lang.org/)
 [![Platform: Arch Linux](https://img.shields.io/badge/platform-Arch%20Linux-1793D1?logo=archlinux&logoColor=white)](https://archlinux.org/)
 [![Pull requests](https://img.shields.io/github/issues-pr/argvus/argvus-ferret)](https://github.com/argvus/argvus-ferret/pulls)
 [![Issues](https://img.shields.io/github/issues/argvus/argvus-ferret)](https://github.com/argvus/argvus-ferret/issues)
