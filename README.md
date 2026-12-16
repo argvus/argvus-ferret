@@ -75,7 +75,7 @@ make install
 ```
 
 `make check` runs the shell lint, the format check, clippy and the tests.
-`make build` creates the local package in `build/dist/`. See
+`make build` creates the local package in `build/dist/`, or keeps the current one when nothing changed since the last build. See
 [DEVELOPMENT.md](DEVELOPMENT.md) for the architecture and the release workflow.
 
 ## Workspace
