@@ -89,6 +89,8 @@ fn draw_help(
     ("Ctrl+T", tr("help_transcript")),
     ("F3", tr("help_find")),
     ("PgUp / PgDn", "↑ / ↓"),
+    (tr("help_wheel_key"), tr("help_wheel")),
+    (tr("help_drag_key"), tr("help_drag")),
     ("Ctrl+O", description("Ctrl+O")),
     ("Esc", tr("cancel")),
   ];
@@ -689,8 +691,8 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
   use ratatui::widgets::{Block, Paragraph, Wrap};
 
   use crossterm::event::{
-    DisableBracketedPaste, EnableBracketedPaste, KeyboardEnhancementFlags,
-    PopKeyboardEnhancementFlags, PushKeyboardEnhancementFlags,
+    DisableBracketedPaste, DisableMouseCapture, EnableBracketedPaste, EnableMouseCapture,
+    KeyboardEnhancementFlags, PopKeyboardEnhancementFlags, PushKeyboardEnhancementFlags,
   };
   struct InputMode(bool);
   impl Drop for InputMode {
@@ -698,10 +700,12 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
       if self.0 {
         let _ = crossterm::execute!(io::stdout(), PopKeyboardEnhancementFlags);
       }
-      let _ = crossterm::execute!(io::stdout(), DisableBracketedPaste);
+      let _ = crossterm::execute!(io::stdout(), DisableMouseCapture, DisableBracketedPaste);
     }
   }
-  crossterm::execute!(io::stdout(), EnableBracketedPaste)?;
+  // The mouse is captured so the wheel scrolls the transcript and a drag
+  // selects its text (see `mouse`).
+  crossterm::execute!(io::stdout(), EnableBracketedPaste, EnableMouseCapture)?;
   let mut mode = InputMode(false);
   if crossterm::terminal::supports_keyboard_enhancement().unwrap_or(false) {
     crossterm::execute!(
@@ -728,6 +732,11 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
   let mut search = None::<String>;
   let mut match_index = 0usize;
   let mut info_scroll = 0u16;
+  // Transcript text selected with the mouse, the text it covered in the last
+  // drawn frame, and the area the transcript was drawn in.
+  let mut selection = None::<super::mouse::Selection>;
+  let mut selected_text = String::new();
+  let mut transcript_area = ratatui::layout::Rect::default();
   let mut exit_armed = None::<std::time::Instant>;
   // Prompts recalled with ↑/↓, the position among them and the draft to restore.
   let mut recalled = None::<(Vec<String>, usize, String)>;
@@ -1000,6 +1009,10 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
       } else {
         let position = search_scroll.map_or(scroll, |row| row.min(usize::from(u16::MAX)) as u16);
         frame.render_widget(transcript.scroll((position.min(last_scroll), 0)), areas[1]);
+        transcript_area = areas[1];
+        if let Some(selection) = &selection {
+          selected_text = super::mouse::highlight(frame.buffer_mut(), areas[1], selection);
+        }
       }
       let model_label = if model.is_empty() {
         tr("no_model_selected")
@@ -1423,11 +1436,59 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
         cursor += text.len();
         continue;
       }
+      Event::Mouse(mouse) => {
+        use super::mouse::{Selection, wheel};
+        use crossterm::event::{KeyEvent, MouseButton, MouseEventKind};
+        let chat_view = settings_view.is_none()
+          && threads.is_none()
+          && info.is_none()
+          && permission_index.is_none()
+          && choosing_model.is_none()
+          && choosing_effort.is_none();
+        let at = ratatui::layout::Position::new(mouse.column, mouse.row);
+        match mouse.kind {
+          MouseEventKind::ScrollUp | MouseEventKind::ScrollDown if chat_view => {
+            selection = None;
+            let up = mouse.kind == MouseEventKind::ScrollUp;
+            scroll = wheel(scroll, transcript_end, up);
+            continue;
+          }
+          // Over lists and views the wheel moves as the arrow keys do, which
+          // is what the terminal sent before the mouse was captured.
+          MouseEventKind::ScrollUp => KeyEvent::new(KeyCode::Up, KeyModifiers::NONE),
+          MouseEventKind::ScrollDown => KeyEvent::new(KeyCode::Down, KeyModifiers::NONE),
+          MouseEventKind::Down(MouseButton::Left) => {
+            selection = (chat_view && transcript_area.contains(at)).then(|| Selection::start(at));
+            continue;
+          }
+          MouseEventKind::Drag(MouseButton::Left) => {
+            if let Some(selection) = selection.as_mut().filter(|selection| selection.dragging) {
+              selection.extend(at, transcript_area);
+            }
+            continue;
+          }
+          MouseEventKind::Up(MouseButton::Left) => {
+            if let Some(current) = selection.as_mut()
+              && current.dragging
+            {
+              current.dragging = false;
+              if current.is_empty() {
+                selection = None;
+              } else {
+                chat.copy_text(selected_text.clone());
+              }
+            }
+            continue;
+          }
+          _ => continue,
+        }
+      }
       _ => continue,
     };
     if key.kind == KeyEventKind::Release {
       continue;
     }
+    selection = None;
     if let Some(view) = settings_view.as_mut() {
       use super::settings_view::Action;
       match view.handle(key) {

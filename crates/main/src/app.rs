@@ -32,6 +32,7 @@ use argvus_ferret_core::settings::{AGENT_CONTEXT, LaunchOptions, SetCommand};
 mod config;
 mod effort_picker;
 mod headless;
+mod mouse;
 mod native_tools;
 mod settings_view;
 mod tasks;
