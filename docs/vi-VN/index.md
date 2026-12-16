@@ -270,6 +270,8 @@ Với `delegate`, một tác tử giao một nhiệm vụ trọn vẹn cho tác 
 | F3 | Tìm văn bản |
 | Ctrl+T | Mở rộng đầu ra của lệnh, công cụ và suy luận |
 | PgUp / PgDn | Cuộn cuộc trò chuyện |
+| Con lăn chuột | Cuộn cuộc trò chuyện |
+| Kéo chuột | Chọn văn bản; thả nút để sao chép |
 | Ctrl+O | Sao chép câu trả lời cuối dưới dạng Markdown |
 | y / n / a / s | Khi duyệt một công cụ: cho phép, từ chối kèm lý do tùy chọn, luôn cho phép công cụ này, dừng lượt |
 | F6 / F7 | Chấp nhận hoặc từ chối kế hoạch hay thao tác với tệp |
@@ -277,6 +279,8 @@ Với `delegate`, một tác tử giao một nhiệm vụ trọn vẹn cho tác 
 | Ctrl+C / Ctrl+C Ctrl+C | Xóa ô nhập / thoát |
 | Ctrl+D × 2 | Xóa cuộc trò chuyện |
 | ? | Phím tắt |
+
+Trong danh sách và các màn hình khác, con lăn hoạt động như phím ↑ và ↓. Vì Ferret chiếm chuột, trong Kitty hãy giữ Shift khi kéo để chọn văn bản bằng chính terminal.
 
 Văn bản tự xuống dòng và ô nhập mở rộng tối đa sáu dòng. Nhập `/` để lọc lệnh và nhấn Tab để hoàn thành. Cuộc trò chuyện hiển thị Markdown đã định dạng và tô màu cú pháp; dấu phân cách khối mã và ký hiệu tiêu đề vẫn hiển thị. Ctrl+O sao chép Markdown gốc, gồm dấu phân cách khối mã và tên ngôn ngữ.
 

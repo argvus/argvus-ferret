@@ -270,6 +270,8 @@ Dengan `delegate`, agen menyerahkan tugas yang berdiri sendiri kepada agen lain.
 | F3 | Cari teks |
 | Ctrl+T | Buka keluaran perintah, alat, dan penalaran |
 | PgUp / PgDn | Gulir percakapan |
+| Roda mouse | Gulir percakapan |
+| Seret mouse | Pilih teks; lepas tombol untuk menyalin |
 | Ctrl+O | Salin jawaban terakhir sebagai Markdown |
 | y / n / a / s | Saat persetujuan alat: izinkan, tolak dengan alasan opsional, selalu izinkan alat ini, hentikan giliran |
 | F6 / F7 | Izinkan atau tolak rencana atau operasi berkas |
@@ -277,6 +279,8 @@ Dengan `delegate`, agen menyerahkan tugas yang berdiri sendiri kepada agen lain.
 | Ctrl+C / Ctrl+C Ctrl+C | Kosongkan masukan / keluar |
 | Ctrl+D × 2 | Hapus percakapan |
 | ? | Pintasan keyboard |
+
+Dalam daftar dan tampilan lain, roda bekerja seperti tombol ↑ dan ↓. Karena Ferret menangkap mouse, tahan Shift saat menyeret di Kitty untuk memilih teks lewat terminal.
 
 Teks otomatis beralih baris dan kolom masukan bertambah hingga enam baris. Ketik `/` untuk memfilter perintah dan tekan Tab untuk melengkapi. Percakapan menampilkan Markdown terformat dengan penyorotan sintaks; pembatas blok dan tanda judul tetap terlihat. Ctrl+O menyalin Markdown asli beserta pembatas blok dan nama bahasa.
 

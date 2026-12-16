@@ -270,6 +270,8 @@ Con `delegate`, un agente pasa una tarea completa a otro agente. El agente deleg
 | F3 | Buscar texto |
 | Ctrl+T | Expandir la salida de comandos, herramientas y razonamiento |
 | RePág / AvPág | Desplazar la conversación |
+| Rueda del ratón | Desplazar la conversación |
+| Arrastrar con el ratón | Seleccionar texto; al soltar el botón se copia |
 | Ctrl+O | Copiar la última respuesta en Markdown |
 | y / n / a / s | En la aprobación de una herramienta: permitir, rechazar con un motivo opcional, permitir siempre esta herramienta, detener el turno |
 | F6 / F7 | Aprobar o rechazar un plan o una operación con archivos |
@@ -277,6 +279,8 @@ Con `delegate`, un agente pasa una tarea completa a otro agente. El agente deleg
 | Ctrl+C / Ctrl+C Ctrl+C | Vaciar la entrada / salir |
 | Ctrl+D × 2 | Eliminar la conversación |
 | ? | Atajos de teclado |
+
+En listas y otras vistas, la rueda actúa como las teclas ↑ y ↓. Como Ferret captura el ratón, mantén Mayús mientras arrastras en Kitty para seleccionar texto con el terminal.
 
 El texto se ajusta y la entrada crece hasta seis líneas. Escribe `/` para filtrar comandos y pulsa Tab para completar. La conversación muestra Markdown con formato y resaltado de sintaxis; los delimitadores de bloque y las marcas de encabezado siguen visibles. Ctrl+O copia el Markdown original con los delimitadores y el nombre del lenguaje.
 

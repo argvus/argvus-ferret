@@ -270,6 +270,8 @@ Mit `delegate` übergibt ein Agent eine in sich geschlossene Aufgabe an einen an
 | F3 | Text suchen |
 | Ctrl+T | Ausgabe von Befehlen, Werkzeugen und Überlegungen ausklappen |
 | Bild↑ / Bild↓ | Unterhaltung blättern |
+| Mausrad | Unterhaltung blättern |
+| Maus ziehen | Text markieren; beim Loslassen wird er kopiert |
 | Ctrl+O | Letzte Antwort als Markdown kopieren |
 | y / n / a / s | Bei einer Werkzeugfreigabe: zulassen, mit optionalem Grund ablehnen, dieses Werkzeug immer zulassen, den Durchgang beenden |
 | F6 / F7 | Plan oder Dateioperation zulassen oder ablehnen |
@@ -277,6 +279,8 @@ Mit `delegate` übergibt ein Agent eine in sich geschlossene Aufgabe an einen an
 | Ctrl+C / Ctrl+C Ctrl+C | Eingabe leeren / beenden |
 | Ctrl+D × 2 | Unterhaltung löschen |
 | ? | Tastenkürzel |
+
+In Listen und anderen Ansichten wirkt das Mausrad wie die Pfeiltasten ↑ und ↓. Da Ferret die Maus erfasst, markieren Sie Text im Terminal von Kitty mit gedrückter Umschalttaste (Shift) beim Ziehen.
 
 Die Eingabe bricht um und wächst auf bis zu sechs Zeilen. Mit `/` lassen sich Befehle filtern und mit Tab vervollständigen. Der Chat zeigt formatiertes Markdown mit Syntaxhervorhebung; Blockbegrenzungen und Überschriftenzeichen bleiben sichtbar. Ctrl+O kopiert das ursprüngliche Markdown mit Blockbegrenzungen und Sprachangaben.
 

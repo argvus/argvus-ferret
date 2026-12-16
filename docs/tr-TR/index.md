@@ -270,6 +270,8 @@ Frontmatter'dan sonraki metin ajanın talimatlarıdır ve boş olamaz. Diğer al
 | F3 | Metin ara |
 | Ctrl+T | Komut, araç çıktısını ve düşünceyi genişlet |
 | PgUp / PgDn | Sohbeti kaydır |
+| Fare tekerleği | Sohbeti kaydır |
+| Fare sürükleme | Metni seç; düğmeyi bırakınca kopyalanır |
 | Ctrl+O | Son yanıtı Markdown olarak kopyala |
 | y / n / a / s | Araç onayında: izin ver, isteğe bağlı bir gerekçeyle reddet, bu araca her zaman izin ver, turu durdur |
 | F6 / F7 | Planı veya dosya işlemini onayla / reddet |
@@ -277,6 +279,8 @@ Frontmatter'dan sonraki metin ajanın talimatlarıdır ve boş olamaz. Diğer al
 | Ctrl+C / Ctrl+C Ctrl+C | Girdiyi temizle / çık |
 | Ctrl+D × 2 | Sohbeti sil |
 | ? | Klavye kısayolları |
+
+Listelerde ve diğer görünümlerde tekerlek ↑ ve ↓ tuşları gibi çalışır. Ferret fareyi yakaladığı için, Kitty'de terminalin kendi seçimi için sürüklerken Shift tuşunu basılı tutun.
 
 Metin otomatik olarak alt satıra kayar ve giriş alanı altı satıra kadar genişler. Komutları süzmek için `/` yazın, tamamlamak için Tab tuşuna basın. Sohbet, sözdizimi renklendirmeli biçimli Markdown gösterir; kod bloğu sınırları ve başlık işaretleri görünür kalır. Ctrl+O, kod bloğu sınırları ve dil etiketleriyle özgün Markdown'u kopyalar.
 

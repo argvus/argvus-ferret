@@ -268,6 +268,8 @@ With `delegate`, an agent gives a self-contained task to another agent. The dele
 | F3 | Find text |
 | Ctrl+T | Expand command, tool output and reasoning |
 | PgUp / PgDn | Scroll the conversation |
+| Mouse wheel | Scroll the conversation |
+| Mouse drag | Select text; releasing the button copies it |
 | Ctrl+O | Copy the last answer as Markdown |
 | F6 / F7 | Approve or decline a plan or a tool call |
 | y / n / a / s | At a tool approval: allow, decline with an optional reason, always allow this tool, stop the turn |
@@ -275,6 +277,8 @@ With `delegate`, an agent gives a self-contained task to another agent. The dele
 | Ctrl+C / Ctrl+C Ctrl+C | Clear the prompt / exit |
 | Ctrl+D × 2 | Delete the conversation |
 | ? | Keyboard shortcuts |
+
+In lists and other views the wheel moves like the ↑ and ↓ keys. Because Ferret captures the mouse, hold Shift while dragging in Kitty to select text with the terminal instead.
 
 The prompt wraps and grows up to six lines. Type `/` to filter commands and Tab to complete. The conversation shows formatted Markdown with syntax highlighting; code fences and heading markers stay visible. Ctrl+O copies the original Markdown with code fences and language tags.
 

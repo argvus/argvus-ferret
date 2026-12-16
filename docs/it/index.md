@@ -270,6 +270,8 @@ Con `delegate`, un agente affida un compito autonomo a un altro agente. L’agen
 | F3 | Cerca testo |
 | Ctrl+T | Espandi l’output di comandi, strumenti e ragionamento |
 | PagSu / PagGiù | Scorri la conversazione |
+| Rotellina del mouse | Scorri la conversazione |
+| Trascina con il mouse | Seleziona il testo; rilasciando il pulsante viene copiato |
 | Ctrl+O | Copia l’ultima risposta in Markdown |
 | y / n / a / s | All’approvazione di uno strumento: consenti, rifiuta con un motivo facoltativo, consenti sempre questo strumento, ferma il turno |
 | F6 / F7 | Approva o rifiuta un piano o un’operazione sui file |
@@ -277,6 +279,8 @@ Con `delegate`, un agente affida un compito autonomo a un altro agente. L’agen
 | Ctrl+C / Ctrl+C Ctrl+C | Svuota l’input / esci |
 | Ctrl+D × 2 | Elimina la conversazione |
 | ? | Scorciatoie da tastiera |
+
+In elenchi e altre viste la rotellina si comporta come i tasti ↑ e ↓. Poiché Ferret cattura il mouse, in Kitty tieni premuto Maiusc mentre trascini per selezionare il testo con il terminale.
 
 Il testo va a capo e l’input cresce fino a sei righe. Digita `/` per filtrare i comandi e premi Tab per completare. La conversazione mostra Markdown formattato con evidenziazione della sintassi; i delimitatori dei blocchi e i segni dei titoli restano visibili. Ctrl+O copia il Markdown originale con delimitatori e linguaggio.
 

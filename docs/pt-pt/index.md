@@ -270,6 +270,8 @@ Com `delegate`, um agente passa uma tarefa completa a outro agente. O agente del
 | F3 | Procurar texto |
 | Ctrl+T | Expandir a saída de comandos, ferramentas e raciocínio |
 | PgUp / PgDn | Percorrer a conversa |
+| Roda do rato | Percorrer a conversa |
+| Arrastar com o rato | Selecionar texto; ao soltar o botão, o texto é copiado |
 | Ctrl+O | Copiar a última resposta em Markdown |
 | y / n / a / s | Na aprovação de uma ferramenta: permitir, recusar com um motivo opcional, permitir sempre esta ferramenta, parar o turno |
 | F6 / F7 | Aprovar ou recusar um plano ou uma operação em ficheiros |
@@ -277,6 +279,8 @@ Com `delegate`, um agente passa uma tarefa completa a outro agente. O agente del
 | Ctrl+C / Ctrl+C Ctrl+C | Limpar o prompt / sair |
 | Ctrl+D × 2 | Eliminar a conversa |
 | ? | Atalhos de teclado |
+
+Em listas e outras vistas, a roda funciona como as setas ↑ e ↓. Como o Ferret capta o rato, mantenha Shift premido ao arrastar no Kitty para selecionar texto pelo terminal.
 
 O texto do prompt muda de linha automaticamente, até seis linhas. Escreva `/` para filtrar os comandos e use Tab para completar. A conversa apresenta Markdown formatado com realce de sintaxe; os delimitadores dos blocos e as marcas de título continuam visíveis. Ctrl+O copia o Markdown original, com os delimitadores e a linguagem do bloco.
 
