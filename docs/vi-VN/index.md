@@ -510,3 +510,4 @@ Cài đặt do phiên bản cũ lưu sẽ được chuyển đổi ở lần kh�
 - **`llama-server` không khởi động hoặc thiếu bộ nhớ**: giảm `-ngl` hoặc ngữ cảnh (`-c`), hoặc dùng `-ctk=q8_0 -ctv=q8_0`. `--device=none` chạy trên CPU.
 - **Mô hình Ollama không có trong bộ chọn**: tải bằng `ollama pull` và kiểm tra bằng `ollama --version` rằng Ollama là bản 0.40 trở lên.
 - **Ferret báo tin nhắn cuối vượt quá ngữ cảnh**: tăng ngữ cảnh bằng `-c` hoặc rút ngắn tin nhắn.
+- **“invalid configuration: … is invalid”** khi khởi động ARGVUS Ferret: Ferret là gói riêng và có bản sao riêng của các kiểm tra cấu hình ARGVUS. Nếu `argvus` mới hơn `argvus-ferret`, Ferret có thể từ chối một thiết lập mà nó chưa biết. Cập nhật cả hai gói cùng lúc (`sudo pacman -Syu`), hoặc khi biên dịch từ mã nguồn, biên dịch và cài lại `argvus-ferret` sau `argvus` (`make build` và `make install` trong mỗi kho mã).

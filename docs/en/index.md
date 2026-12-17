@@ -510,3 +510,4 @@ Settings stored by older versions are converted on the next start. Values equal 
 - **`llama-server` does not start or runs out of memory**: lower `-ngl`, the context (`-c`) or use `-ctk=q8_0 -ctv=q8_0`. `--device=none` runs on the CPU.
 - **An Ollama model is missing from the picker**: download it with `ollama pull` and check that Ollama is 0.40 or newer with `ollama --version`.
 - **“The latest turn and system prompt exceed the model context”**: increase the context with `-c` or shorten the message.
+- **“invalid configuration: … is invalid”** when ARGVUS Ferret starts: Ferret is a separate package that includes its own copy of the ARGVUS configuration checks. If `argvus` is newer than `argvus-ferret`, Ferret can refuse a setting it does not know yet. Update both packages together (`sudo pacman -Syu`), or rebuild and install `argvus-ferret` after `argvus` when building from source (`make build` and `make install` in each repository).

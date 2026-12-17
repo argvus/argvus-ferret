@@ -510,3 +510,4 @@ Eski sürümlerin kaydettiği ayarlar sonraki açılışta dönüştürülür. E
 - **`llama-server` başlamıyor veya belleği yetmiyor**: `-ngl` değerini veya bağlamı (`-c`) azaltın ya da `-ctk=q8_0 -ctv=q8_0` kullanın. `--device=none` CPU'da çalışır.
 - **Bir Ollama modeli seçicide yok**: `ollama pull` ile indirin ve `ollama --version` ile Ollama'nın 0.40 veya üstü olduğunu denetleyin.
 - **Ferret son mesajın bağlamı aştığını bildiriyor**: `-c` ile bağlamı büyütün veya mesajı kısaltın.
+- **“invalid configuration: … is invalid”** ARGVUS Ferret başlarken: Ferret ayrı bir pakettir ve ARGVUS yapılandırma denetimlerinin kendi kopyasını içerir. `argvus`, `argvus-ferret` paketinden daha yeniyse Ferret henüz bilmediği bir ayarı reddedebilir. İki paketi birlikte güncelleyin (`sudo pacman -Syu`) veya kaynaktan derliyorsanız `argvus` sonrasında `argvus-ferret` paketini yeniden derleyip kurun (her depoda `make build` ve `make install`).

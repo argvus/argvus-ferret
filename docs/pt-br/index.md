@@ -512,3 +512,4 @@ Parâmetros salvos por versões antigas são convertidos na próxima inicializa�
 - **O `llama-server` não inicia ou fica sem memória**: reduza `-ngl`, o contexto (`-c`) ou use `-ctk=q8_0 -ctv=q8_0`. `--device=none` roda na CPU.
 - **Um modelo Ollama não aparece no seletor**: baixe-o com `ollama pull` e confira se o Ollama é 0.40 ou mais recente com `ollama --version`.
 - **“O último turno e a mensagem de sistema excedem o contexto do modelo”**: aumente o contexto com `-c` ou encurte a mensagem.
+- **“invalid configuration: … is invalid”** ao iniciar o ARGVUS Ferret: o Ferret é um pacote separado que traz a própria cópia das verificações de configuração do ARGVUS. Se o `argvus` for mais novo que o `argvus-ferret`, o Ferret pode recusar uma opção que ainda não conhece. Atualize os dois pacotes juntos (`sudo pacman -Syu`) ou, ao compilar a partir do código-fonte, recompile e instale o `argvus-ferret` depois do `argvus` (`make build` e `make install` em cada repositório).

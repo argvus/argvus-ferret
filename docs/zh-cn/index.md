@@ -510,3 +510,4 @@ Ferret 启动 `llama-server` 时总是带上模型、`--host 127.0.0.1`、一个
 - **`llama-server` 无法启动或内存不足**：减小 `-ngl` 或上下文（`-c`），或使用 `-ctk=q8_0 -ctv=q8_0`。`--device=none` 在 CPU 上运行。
 - **选择器中没有某个 Ollama 模型**：用 `ollama pull` 下载，并用 `ollama --version` 确认 Ollama 为 0.40 或更高版本。
 - **Ferret 提示最后一条消息超出上下文**：用 `-c` 增大上下文，或缩短消息。
+- **“invalid configuration: … is invalid”** 启动 ARGVUS Ferret 时：Ferret 是独立软件包，内含一份自己的 ARGVUS 配置检查副本。如果 `argvus` 比 `argvus-ferret` 新，Ferret 可能会拒绝它尚不认识的设置。请同时更新两个软件包（`sudo pacman -Syu`），或从源码构建时，在 `argvus` 之后重新构建并安装 `argvus-ferret`（在每个仓库中执行 `make build` 和 `make install`）。

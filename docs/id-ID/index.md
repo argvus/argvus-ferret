@@ -510,3 +510,4 @@ Pengaturan yang disimpan versi lama dikonversi saat peluncuran berikutnya. Nilai
 - **`llama-server` gagal dimulai atau kehabisan memori**: kurangi `-ngl` atau konteks (`-c`), atau gunakan `-ctk=q8_0 -ctv=q8_0`. `--device=none` berjalan di CPU.
 - **Model Ollama tidak muncul di pemilih**: unduh dengan `ollama pull` dan pastikan Ollama versi 0.40 atau lebih baru dengan `ollama --version`.
 - **Ferret menyatakan pesan terakhir melebihi konteks**: perbesar konteks dengan `-c` atau persingkat pesan.
+- **“invalid configuration: … is invalid”** saat ARGVUS Ferret dimulai: Ferret adalah paket terpisah yang menyertakan salinan sendiri dari pemeriksaan konfigurasi ARGVUS. Jika `argvus` lebih baru daripada `argvus-ferret`, Ferret dapat menolak pengaturan yang belum dikenalnya. Perbarui kedua paket bersamaan (`sudo pacman -Syu`), atau saat membangun dari sumber, bangun ulang dan pasang `argvus-ferret` setelah `argvus` (`make build` dan `make install` di setiap repositori).

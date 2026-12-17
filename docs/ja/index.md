@@ -510,3 +510,4 @@ Plan と Build では、Ferret はまず古いツール結果を、モデルに�
 - **`llama-server` が起動しない、またはメモリが足りない**: `-ngl` やコンテキスト（`-c`）を減らすか、`-ctk=q8_0 -ctv=q8_0` を使います。`--device=none` なら CPU で動作します。
 - **Ollama のモデルが一覧に表示されない**: `ollama pull` でダウンロードし、`ollama --version` で Ollama が 0.40 以降か確認します。
 - **最後のメッセージがコンテキストを超えると表示される**: `-c` でコンテキストを増やすか、メッセージを短くします。
+- **“invalid configuration: … is invalid”** ARGVUS Ferret の起動時: Ferret は独立したパッケージで、ARGVUS の設定チェックのコピーを内蔵しています。`argvus` が `argvus-ferret` より新しい場合、Ferret はまだ知らない設定を拒否することがあります。両方のパッケージを一緒に更新するか（`sudo pacman -Syu`）、ソースからビルドする場合は `argvus` の後に `argvus-ferret` を再ビルドしてインストールします（各リポジトリで `make build` と `make install`）。

@@ -510,3 +510,4 @@ git diff | argvus ferret -p - --mode plan
 - **لا يبدأ `llama-server` أو تنفد الذاكرة**: قلل `-ngl` أو السياق (`-c`)، أو استخدم `-ctk=q8_0 -ctv=q8_0`. يعمل `--device=none` على المعالج المركزي.
 - **لا يظهر نموذج Ollama في القائمة**: نزّله عبر `ollama pull` وتحقق عبر `ollama --version` من أن إصدار Ollama هو 0.40 أو أحدث.
 - **يذكر Ferret أن الرسالة الأخيرة تتجاوز السياق**: زد السياق عبر `-c` أو اختصر الرسالة.
+- **“invalid configuration: … is invalid”** عند بدء ARGVUS Ferret: Ferret حزمة منفصلة وتحتوي على نسختها الخاصة من فحوص إعدادات ARGVUS. إذا كان `argvus` أحدث من `argvus-ferret`، فقد يرفض Ferret إعدادًا لا يعرفه بعد. حدّث الحزمتين معًا (`sudo pacman -Syu`)، أو عند البناء من الشيفرة المصدرية أعد بناء `argvus-ferret` وتثبيته بعد `argvus` (`make build` و`make install` في كل مستودع).
