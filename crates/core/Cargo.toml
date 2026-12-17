@@ -7,7 +7,6 @@ rust-version.workspace = true
 authors.workspace = true
 description = "Engine of ARGVUS Ferret: agent loop, tools, inference, history and settings"
 repository.workspace = true
-homepage.workspace = true
 
 [lib]
 name = "argvus_ferret_core"
