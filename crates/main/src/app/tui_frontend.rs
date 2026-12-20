@@ -691,8 +691,9 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
   use ratatui::widgets::{Block, Paragraph, Wrap};
 
   use crossterm::event::{
-    DisableBracketedPaste, DisableMouseCapture, EnableBracketedPaste, EnableMouseCapture,
-    KeyboardEnhancementFlags, PopKeyboardEnhancementFlags, PushKeyboardEnhancementFlags,
+    DisableBracketedPaste, DisableFocusChange, DisableMouseCapture, EnableBracketedPaste,
+    EnableFocusChange, EnableMouseCapture, KeyboardEnhancementFlags, PopKeyboardEnhancementFlags,
+    PushKeyboardEnhancementFlags,
   };
   struct InputMode(bool);
   impl Drop for InputMode {
@@ -700,12 +701,22 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
       if self.0 {
         let _ = crossterm::execute!(io::stdout(), PopKeyboardEnhancementFlags);
       }
-      let _ = crossterm::execute!(io::stdout(), DisableMouseCapture, DisableBracketedPaste);
+      let _ = crossterm::execute!(
+        io::stdout(),
+        DisableMouseCapture,
+        DisableBracketedPaste,
+        DisableFocusChange
+      );
     }
   }
   // The mouse is captured so the wheel scrolls the transcript and a drag
   // selects its text (see `mouse`).
-  crossterm::execute!(io::stdout(), EnableBracketedPaste, EnableMouseCapture)?;
+  crossterm::execute!(
+    io::stdout(),
+    EnableBracketedPaste,
+    EnableMouseCapture,
+    EnableFocusChange
+  )?;
   let mut mode = InputMode(false);
   if crossterm::terminal::supports_keyboard_enhancement().unwrap_or(false) {
     crossterm::execute!(
@@ -732,10 +743,10 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
   let mut search = None::<String>;
   let mut match_index = 0usize;
   let mut info_scroll = 0u16;
-  // Transcript text selected with the mouse, the text it covered in the last
-  // drawn frame, and the area the transcript was drawn in.
+  // Selection and the viewport used by the last frame.
   let mut selection = None::<super::mouse::Selection>;
-  let mut selected_text = String::new();
+  let mut copy_selection = false;
+  let mut transcript_offset = 0;
   let mut transcript_area = ratatui::layout::Rect::default();
   let mut exit_armed = None::<std::time::Instant>;
   // Prompts recalled with ↑/↓, the position among them and the draft to restore.
@@ -876,6 +887,7 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
     if let Some(view) = threads.as_mut() {
       view.refresh(chat);
     }
+    let mut copied_text = None;
     terminal.draw(|frame| {
       if let Some(view) = settings_view.as_mut() {
         view.draw(frame, frame.area(), &theme);
@@ -989,29 +1001,58 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
         }
         search_scroll = hits.get(match_index % hits.len().max(1)).copied();
       }
-      let last_scroll = text
-        .lines
-        .iter()
-        .map(|line| line.width())
-        .collect::<Vec<_>>();
       let transcript = Paragraph::new(text).wrap(Wrap { trim: false });
-      let width = usize::from(areas[1].width.max(1));
-      let last_scroll = last_scroll
-        .into_iter()
-        .map(|line_width| line_width.max(1).div_ceil(width))
-        .sum::<usize>()
+      transcript_end = transcript
+        .line_count(areas[1].width)
         .saturating_sub(usize::from(areas[1].height))
         .min(usize::from(u16::MAX)) as u16;
-      transcript_end = last_scroll;
       transcript_page = areas[1].height.max(1);
       if info == Some(false) {
         draw_help(frame, areas[1], &theme, &mut info_scroll);
       } else {
-        let position = search_scroll.map_or(scroll, |row| row.min(usize::from(u16::MAX)) as u16);
-        frame.render_widget(transcript.scroll((position.min(last_scroll), 0)), areas[1]);
+        if transcript_area.width != areas[1].width || areas[1].is_empty() {
+          selection = None;
+        }
         transcript_area = areas[1];
-        if let Some(selection) = &selection {
-          selected_text = super::mouse::highlight(frame.buffer_mut(), areas[1], selection);
+        let position = if selection
+          .as_ref()
+          .is_some_and(|current| current.pointer.is_some())
+        {
+          scroll
+        } else {
+          search_scroll.map_or(scroll, |row| row.min(usize::from(u16::MAX)) as u16)
+        };
+        transcript_offset = position.min(transcript_end);
+        if let Some(current) = &mut selection {
+          let next = current.autoscroll(
+            transcript_area,
+            transcript_offset,
+            transcript_end,
+            std::time::Instant::now(),
+          );
+          if next != transcript_offset {
+            scroll = next;
+            transcript_offset = next;
+          }
+        }
+        if std::mem::take(&mut copy_selection)
+          && let Some(current) = &selection
+        {
+          copied_text = Some(current.text(transcript.clone(), transcript_area));
+          if transcript_offset == transcript_end {
+            scroll = u16::MAX;
+          }
+        }
+        frame.render_widget(transcript.scroll((transcript_offset, 0)), transcript_area);
+        if let Some(current) = &selection
+          && !current.is_empty()
+        {
+          super::mouse::highlight(
+            frame.buffer_mut(),
+            transcript_area,
+            transcript_offset,
+            current,
+          );
         }
       }
       let model_label = if model.is_empty() {
@@ -1412,11 +1453,19 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
         picker.draw(frame, frame.area(), &theme);
       }
     })?;
+    if let Some(text) = copied_text {
+      chat.copy_text(text);
+      continue;
+    }
     if !event::poll(Duration::from_millis(50))? {
       continue;
     }
     let key = match event::read()? {
       Event::Key(key) => key,
+      Event::Resize(..) | Event::FocusLost => {
+        selection = None;
+        continue;
+      }
       Event::Paste(text) if settings_view.is_some() => {
         if let Some(view) = settings_view.as_mut() {
           view.paste(&text);
@@ -1429,6 +1478,7 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
           && info.is_none()
           && threads.is_none() =>
       {
+        selection = None;
         let text = text.replace("\r\n", "\n").replace('\r', "\n");
         recalled = None;
         exit_armed = None;
@@ -1448,22 +1498,28 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
         let at = ratatui::layout::Position::new(mouse.column, mouse.row);
         match mouse.kind {
           MouseEventKind::ScrollUp | MouseEventKind::ScrollDown if chat_view => {
-            selection = None;
             let up = mouse.kind == MouseEventKind::ScrollUp;
-            scroll = wheel(scroll, transcript_end, up);
+            if let Some(current) = selection.as_mut().filter(|current| current.dragging) {
+              scroll = wheel(transcript_offset, transcript_end, up).min(transcript_end);
+              current.extend(at, transcript_area, scroll);
+            } else {
+              selection = None;
+              scroll = wheel(scroll, transcript_end, up);
+            }
             continue;
           }
-          // Over lists and views the wheel moves as the arrow keys do, which
-          // is what the terminal sent before the mouse was captured.
+          // Over lists and views the wheel moves as the arrow keys do.
           MouseEventKind::ScrollUp => KeyEvent::new(KeyCode::Up, KeyModifiers::NONE),
           MouseEventKind::ScrollDown => KeyEvent::new(KeyCode::Down, KeyModifiers::NONE),
           MouseEventKind::Down(MouseButton::Left) => {
-            selection = (chat_view && transcript_area.contains(at)).then(|| Selection::start(at));
+            selection = (chat_view && transcript_area.contains(at))
+              .then(|| Selection::start(at, transcript_area, transcript_offset));
             continue;
           }
           MouseEventKind::Drag(MouseButton::Left) => {
-            if let Some(selection) = selection.as_mut().filter(|selection| selection.dragging) {
-              selection.extend(at, transcript_area);
+            if let Some(current) = selection.as_mut().filter(|current| current.dragging) {
+              scroll = transcript_offset;
+              current.extend(at, transcript_area, transcript_offset);
             }
             continue;
           }
@@ -1471,11 +1527,14 @@ fn terminal_loop(terminal: &mut ratatui::DefaultTerminal, chat: &mut Chat) -> io
             if let Some(current) = selection.as_mut()
               && current.dragging
             {
+              if current.pointer.is_some() {
+                current.extend(at, transcript_area, transcript_offset);
+              }
               current.dragging = false;
               if current.is_empty() {
                 selection = None;
               } else {
-                chat.copy_text(selected_text.clone());
+                copy_selection = true;
               }
             }
             continue;

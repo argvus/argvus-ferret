@@ -280,6 +280,8 @@ Với `delegate`, một tác tử giao một nhiệm vụ trọn vẹn cho tác 
 | Ctrl+D × 2 | Xóa cuộc trò chuyện |
 | ? | Phím tắt |
 
+Khi chọn văn bản, giữ con trỏ ở mép trên hoặc mép dưới để cuộn cuộc trò chuyện và mở rộng vùng chọn.
+
 Trong danh sách và các màn hình khác, con lăn hoạt động như phím ↑ và ↓. Vì Ferret chiếm chuột, trong Kitty hãy giữ Shift khi kéo để chọn văn bản bằng chính terminal.
 
 Văn bản tự xuống dòng và ô nhập mở rộng tối đa sáu dòng. Nhập `/` để lọc lệnh và nhấn Tab để hoàn thành. Cuộc trò chuyện hiển thị Markdown đã định dạng và tô màu cú pháp; dấu phân cách khối mã và ký hiệu tiêu đề vẫn hiển thị. Ctrl+O sao chép Markdown gốc, gồm dấu phân cách khối mã và tên ngôn ngữ.

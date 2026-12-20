@@ -280,6 +280,8 @@ Com `delegate`, um agente passa uma tarefa completa a outro agente. O agente del
 | Ctrl+D × 2 | Eliminar a conversa |
 | ? | Atalhos de teclado |
 
+Ao selecionar texto, mantenha o ponteiro na extremidade superior ou inferior para percorrer a conversa e alargar a seleção.
+
 Em listas e outras vistas, a roda funciona como as setas ↑ e ↓. Como o Ferret capta o rato, mantenha Shift premido ao arrastar no Kitty para selecionar texto pelo terminal.
 
 O texto do prompt muda de linha automaticamente, até seis linhas. Escreva `/` para filtrar os comandos e use Tab para completar. A conversa apresenta Markdown formatado com realce de sintaxe; os delimitadores dos blocos e as marcas de título continuam visíveis. Ctrl+O copia o Markdown original, com os delimitadores e a linguagem do bloco.

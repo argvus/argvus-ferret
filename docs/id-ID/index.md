@@ -280,6 +280,8 @@ Dengan `delegate`, agen menyerahkan tugas yang berdiri sendiri kepada agen lain.
 | Ctrl+D × 2 | Hapus percakapan |
 | ? | Pintasan keyboard |
 
+Saat memilih teks, tahan penunjuk di tepi atas atau bawah untuk menggulir percakapan dan memperluas pilihan.
+
 Dalam daftar dan tampilan lain, roda bekerja seperti tombol ↑ dan ↓. Karena Ferret menangkap mouse, tahan Shift saat menyeret di Kitty untuk memilih teks lewat terminal.
 
 Teks otomatis beralih baris dan kolom masukan bertambah hingga enam baris. Ketik `/` untuk memfilter perintah dan tekan Tab untuk melengkapi. Percakapan menampilkan Markdown terformat dengan penyorotan sintaks; pembatas blok dan tanda judul tetap terlihat. Ctrl+O menyalin Markdown asli beserta pembatas blok dan nama bahasa.

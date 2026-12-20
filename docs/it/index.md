@@ -280,6 +280,8 @@ Con `delegate`, un agente affida un compito autonomo a un altro agente. L’agen
 | Ctrl+D × 2 | Elimina la conversazione |
 | ? | Scorciatoie da tastiera |
 
+Durante la selezione, tieni il puntatore sul bordo superiore o inferiore per scorrere la conversazione ed estendere la selezione.
+
 In elenchi e altre viste la rotellina si comporta come i tasti ↑ e ↓. Poiché Ferret cattura il mouse, in Kitty tieni premuto Maiusc mentre trascini per selezionare il testo con il terminale.
 
 Il testo va a capo e l’input cresce fino a sei righe. Digita `/` per filtrare i comandi e premi Tab per completare. La conversazione mostra Markdown formattato con evidenziazione della sintassi; i delimitatori dei blocchi e i segni dei titoli restano visibili. Ctrl+O copia il Markdown originale con delimitatori e linguaggio.

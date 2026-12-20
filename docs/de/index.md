@@ -280,6 +280,8 @@ Mit `delegate` übergibt ein Agent eine in sich geschlossene Aufgabe an einen an
 | Ctrl+D × 2 | Unterhaltung löschen |
 | ? | Tastenkürzel |
 
+Halten Sie beim Markieren den Mauszeiger am oberen oder unteren Rand, um durch die Unterhaltung zu blättern und die Markierung zu erweitern.
+
 In Listen und anderen Ansichten wirkt das Mausrad wie die Pfeiltasten ↑ und ↓. Da Ferret die Maus erfasst, markieren Sie Text im Terminal von Kitty mit gedrückter Umschalttaste (Shift) beim Ziehen.
 
 Die Eingabe bricht um und wächst auf bis zu sechs Zeilen. Mit `/` lassen sich Befehle filtern und mit Tab vervollständigen. Der Chat zeigt formatiertes Markdown mit Syntaxhervorhebung; Blockbegrenzungen und Überschriftenzeichen bleiben sichtbar. Ctrl+O kopiert das ursprüngliche Markdown mit Blockbegrenzungen und Sprachangaben.

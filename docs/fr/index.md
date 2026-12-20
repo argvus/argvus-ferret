@@ -280,6 +280,8 @@ Avec `delegate`, un agent confie une tâche autonome à un autre agent. L’agen
 | Ctrl+D × 2 | Supprimer la conversation |
 | ? | Raccourcis clavier |
 
+Pendant la sélection, maintenez le pointeur au bord supérieur ou inférieur pour faire défiler la conversation et étendre la sélection.
+
 Dans les listes et les autres vues, la molette agit comme les touches ↑ et ↓. Comme Ferret capture la souris, maintenez Maj pendant le glissement dans Kitty pour sélectionner le texte avec le terminal.
 
 La saisie revient à la ligne et s’agrandit jusqu’à six lignes. Tapez `/` pour filtrer les commandes et Tab pour compléter. La conversation affiche le Markdown mis en forme avec coloration syntaxique ; les délimiteurs de blocs et les marques de titre restent visibles. Ctrl+O copie le Markdown original avec les délimiteurs et le nom du langage.

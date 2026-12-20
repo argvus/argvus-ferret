@@ -278,6 +278,8 @@ With `delegate`, an agent gives a self-contained task to another agent. The dele
 | Ctrl+D × 2 | Delete the conversation |
 | ? | Keyboard shortcuts |
 
+While selecting text, hold the pointer at the top or bottom edge to scroll the conversation and extend the selection.
+
 In lists and other views the wheel moves like the ↑ and ↓ keys. Because Ferret captures the mouse, hold Shift while dragging in Kitty to select text with the terminal instead.
 
 The prompt wraps and grows up to six lines. Type `/` to filter commands and Tab to complete. The conversation shows formatted Markdown with syntax highlighting; code fences and heading markers stay visible. Ctrl+O copies the original Markdown with code fences and language tags.

@@ -280,6 +280,8 @@ Frontmatter'dan sonraki metin ajanın talimatlarıdır ve boş olamaz. Diğer al
 | Ctrl+D × 2 | Sohbeti sil |
 | ? | Klavye kısayolları |
 
+Metin seçerken konuşmayı kaydırmak ve seçimi genişletmek için işaretçiyi üst veya alt kenarda tutun.
+
 Listelerde ve diğer görünümlerde tekerlek ↑ ve ↓ tuşları gibi çalışır. Ferret fareyi yakaladığı için, Kitty'de terminalin kendi seçimi için sürüklerken Shift tuşunu basılı tutun.
 
 Metin otomatik olarak alt satıra kayar ve giriş alanı altı satıra kadar genişler. Komutları süzmek için `/` yazın, tamamlamak için Tab tuşuna basın. Sohbet, sözdizimi renklendirmeli biçimli Markdown gösterir; kod bloğu sınırları ve başlık işaretleri görünür kalır. Ctrl+O, kod bloğu sınırları ve dil etiketleriyle özgün Markdown'u kopyalar.

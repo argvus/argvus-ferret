@@ -280,6 +280,8 @@ Con `delegate`, un agente pasa una tarea completa a otro agente. El agente deleg
 | Ctrl+D × 2 | Eliminar la conversación |
 | ? | Atajos de teclado |
 
+Mientras seleccionas texto, mantén el puntero en el borde superior o inferior para desplazar la conversación y ampliar la selección.
+
 En listas y otras vistas, la rueda actúa como las teclas ↑ y ↓. Como Ferret captura el ratón, mantén Mayús mientras arrastras en Kitty para seleccionar texto con el terminal.
 
 El texto se ajusta y la entrada crece hasta seis líneas. Escribe `/` para filtrar comandos y pulsa Tab para completar. La conversación muestra Markdown con formato y resaltado de sintaxis; los delimitadores de bloque y las marcas de encabezado siguen visibles. Ctrl+O copia el Markdown original con los delimitadores y el nombre del lenguaje.
