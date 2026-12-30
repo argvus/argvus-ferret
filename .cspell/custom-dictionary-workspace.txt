@@ -74,3 +74,7 @@ gguf
 OLLAMA
 qwen
 ggml
+cmark
+globset
+rusqlite
+rustls
