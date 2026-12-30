@@ -19,7 +19,7 @@ jobs:
 
     steps:
       # git must exist before the checkout: without it the action downloads an
-      # archive with no .git, and `git diff --check` fails in `make validate`.
+      # archive with no .git, and `git diff --check` fails in `make check`.
       - name: Install validation tools
         run: |
           pacman -Syu --noconfirm --needed base-devel cargo git namcap pacman-contrib shellcheck sudo
