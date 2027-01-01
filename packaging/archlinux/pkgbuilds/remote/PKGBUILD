@@ -1,6 +1,6 @@
 # Maintainer: William C. Canin
 pkgname=argvus-ferret
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="ARGVUS Ferret: coding agent that runs local models in the terminal"
 arch=('x86_64')
@@ -22,9 +22,12 @@ makedepends=('cargo')
 # makepkg LTO adds -flto=auto to CFLAGS: the bundled SQLite would become GCC
 # LTO bytecode, which rust-lld cannot link. Cargo already applies LTO.
 options=('!debug' '!lto')
+# The shared crates of the ARGVUS workspace, at the commit this version was
+# tested with. Cargo.lock records their versions, so both change together.
+_argvus_commit=eca769f352c843ee85ad468a81056f5f043b6eaf
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-  "argvus-main.tar.gz::https://github.com/argvus/argvus/archive/refs/heads/main.tar.gz"
+  "argvus-${_argvus_commit}.tar.gz::https://github.com/argvus/argvus/archive/${_argvus_commit}.tar.gz"
 )
 sha256sums=()
 
@@ -34,7 +37,7 @@ _source_dir() {
 
 prepare() {
   # The workspace reads shared crates from `../argvus/crates`.
-  ln -sfn argvus-main "${srcdir}/argvus"
+  ln -sfn "argvus-${_argvus_commit}" "${srcdir}/argvus"
 }
 
 build() {
